@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-content">
+                <h1 class="main-title">Happy Birthday</h1>
+                <h2 class="sub-title">My Beautiful Love ❤️</h2>
+                <p class="welcome-message">I've collected precious memories of us...</p>
+                <button class="start-btn" onclick="startGallery()" id="startButton">Open Your Gift 🎁</button>
+            </div>
+            <div class="floating-hearts"></div>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="audio-controls" id="audioControls">
+            <div class="audio-info">
+                <span class="audio-label">🎵 Choose Your Song</span>
+                <div class="audio-buttons">
+                    <input type="file" id="musicFile" accept="audio/*" style="display: none;" onchange="loadMusic(this)">
+                    <button class="audio-btn primary-btn" onclick="document.getElementById('musicFile').click()">🎵 Select Song</button>
+                    <button class="audio-btn" onclick="toggleMusic()" id="musicBtn">🔇 Play Music</button>
+                    <div class="song-info" id="songInfo" style="display: block;">
+                        <span id="songName">Aaj Din Chadheya - Default Song</span>
+                    </div>
+                </div>
+            </div>
+                         <audio id="backgroundMusic" loop>
+                 <source src="Aaj Din Chadheya _ Lyrical Video _ Saif Ali Khan_ Deepika P _ Love Aaj Kal _ Rahat Fateh Ali Khan.mp3" type="audio/mpeg">
+                 Your browser does not support the audio element.
+             </audio>
+        </div>
+
+        <!-- Main Gallery -->
+        <div class="gallery-container" id="galleryContainer">
+            <div class="gallery-header">
+                <h1>Our Beautiful Journey Together</h1>
+                <div class="counter">
+                    <span id="currentPhoto">1</span> / <span id="totalPhotos">22</span>
+                </div>
+            </div>
+
+            <div class="photo-display">
+                <button class="nav-btn prev-btn" onclick="previousPhoto()">❮</button>
+                <div class="photo-frame">
+                    <img id="currentImage" src="WhatsApp Image 2025-08-17 at 23.35.08 (1).jpeg" alt="Our Memory">
+                    <video id="currentVideo" style="display: none;" muted loop>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video element.
+                    </video>
+                    <div class="photo-overlay">
+                        <p id="photoMessage"></p>
+                    </div>
+                </div>
+                <button class="nav-btn next-btn" onclick="nextPhoto()">❯</button>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" onclick="toggleAutoplay()" id="autoplayBtn">⏸️ Pause</button>
+                <button class="control-btn" onclick="toggleFullscreen()">🔍 Fullscreen</button>
+                <button class="control-btn" onclick="showGrid()">📱 Grid View</button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+
+        <!-- Grid View -->
+        <div class="grid-container" id="gridContainer">
+            <div class="grid-header">
+                <h2>All Our Memories</h2>
+                <button class="close-grid" onclick="closeGrid()">✕</button>
+            </div>
+            <div class="photo-grid" id="photoGrid"></div>
+        </div>
+
+        <!-- Birthday Message -->
+        <div class="birthday-message" id="birthdayMessage">
+            <div class="message-content">
+                <h2>Happy Birthday, My Love! 🎂</h2>
+                <p>Every photo here represents a moment when my heart was full of love for you. You make every day brighter, every moment sweeter, and every memory precious.</p>
+                <p>Here's to many more beautiful memories together! ❤️</p>
+                <button onclick="closeBirthdayMessage()">Continue Exploring 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
